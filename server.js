@@ -1,11 +1,24 @@
 import express from "express";
+import dotenv from "dotenv";
+import cors from "cors";
+import connectDB from "./config/connectDB.js";
+import connectCloudinary from "./config/cloudinary.js";
+
+dotenv.config()
+
+const port = process.env.PORT || 8000;
+
 const app = express();
-const PORT = 8000;
 
-app.get("/", (req, res) => {
-  res.send("Hello World");
-});
+// middilewares
+app.use(express.json())
+app.use(cors())
 
-app.listen(PORT, () => {
-  console.log(`Server is running on PORT ${PORT}`);
-});
+// api endpoints
+
+connectDB();
+connectCloudinary();
+
+app.listen(port, ()=>{
+  console.log('server started on PORT:', port)
+})
